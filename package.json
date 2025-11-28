@@ -13,13 +13,32 @@
   "engines": {
     "node": ">=22.16.0"
   },
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],  
   "devDependencies": {
     "@types/node": "^24.10.1",
     "@vitest/coverage-v8": "^4.0.14",
     "vite": "^7.2.4",
     "vitest": "^4.0.14",
     "vitest-dom": "^0.1.1",
-    "vite-plugin-dts": "^4.5.4"
+    "vite-plugin-dts": "^4.5.4",
+    "vite-node": "^5.2.0",
+    "vite-tsconfig-paths": "^5.1.4",
+    "read-pkg": "^10.0.0"
   },
+ 
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "overrides": {
+    "vite": {
+      "rollup": "npm:@rollup/wasm-node"
+    }
+  },
+  
   "packageManager": "pnpm@10.23.0"
 }
